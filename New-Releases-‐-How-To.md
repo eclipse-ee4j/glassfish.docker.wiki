@@ -18,6 +18,17 @@ TBD
    * Replace `linux/amd64,linux/arm64` with `amd64, arm64v8`
 6. Visit the `docker-library/docs` repository and replace the contents of the `glassfish` directory with the contents of the `target/classes/docs` directory
 
+## Deprecation
+
+You don't need to change anything here.
+Visit the docker-images-docs repository, update the README.md file and create a PR.
+
+## Removal
+
+1. Visit the `docker-library/official-images` and remove the block in `library/glassfish` you want to be removed.
+2. Visit the `docker-library/docker-images-docs` repository, update the README.md file and create a PR.
+2. Remove the directory here, then commit and push.
+
 # New Version in Your Own DockerHub Repository
 
 Sometimes you need a customized version. 
@@ -38,4 +49,5 @@ This repository will not be updated after the donation to Eclipse; you can creat
    ```
 5. Repeat the steps 2 and 3 for the `latest` tag
 6. Update the description of the Docker image in the repository with the contents of the file `target/classes/docs/content.md`
+
 
