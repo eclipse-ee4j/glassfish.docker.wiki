@@ -16,6 +16,7 @@ TBD
    * Don't forget to update the `GitCommit` line with the commit id
    * Don't forget to add the `latest` tag to the latest version (as the first one) and remove it from the previous version.
    * Replace `linux/amd64,linux/arm64` with `amd64, arm64v8`
+   * Run `./test/tests/glassfish/run.sh glassfish:latest` for a quick test
 6. Visit the `docker-library/docs` repository and replace the contents of the `glassfish` directory with the contents of the `target/classes/docs` directory
 
 ## Deprecation
