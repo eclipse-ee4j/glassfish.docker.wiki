@@ -1,3 +1,7 @@
+# New Version on GitHub Containers
+
+TBD
+
 # New Version in Docker Hub Container Image Library
 
 1. Release [Eclipse GlassFish](https://github.com/eclipse-ee4j/glassfish) and change the `glassfish.version` property in this repository.
@@ -11,4 +15,27 @@
    with the file from the `target` directory
    * Don't forget to update the `GitCommit` line with the commit id
    * Don't forget to add the `latest` tag to the latest version (as the first one) and remove it from the previous version.
+   * Replace `linux/amd64,linux/arm64` with `amd64, arm64v8`
 6. Visit the `docker-library/docs` repository and replace the contents of the `glassfish` directory with the contents of the `target/classes/docs` directory
+
+# New Version in Your Own DockerHub Repository
+
+Sometimes you need a customized version. 
+OmniFish decided to push its images to its own repository until Docker Hub decides to merge our PR. 
+This repository will not be updated after the donation to Eclipse; you can create own forks too, but you cannot publicly use the **Eclipse GlassFish** name anywhere.
+
+1. Fork Eclipse GlassFish, change its name and whatever you need, test and build it.
+2. Update what you like - especially check the Dockerfile's base image version, JDK version.
+3. Build the image, perhaps also with other parameters:
+   ```
+   mvn clean verify -Dglassfish.version=7.0.15 -Ddocker.glassfish.repository=myrepo/glassfish4myproject -Ddocker.noCache=true -Ddocker.glassfish.tag=7.0.15.CUST4MYPROJECT
+   ```
+4. Deploy the image:
+   ```
+   docker login # will ask for your username and password
+   docker push myrepo/glassfish4myproject:7.0.15.CUST4MYPROJECT
+   docker logout
+   ```
+5. Repeat the steps 2 and 3 for the `latest` tag
+6. Update the description of the Docker image in the repository with the contents of the file `target/classes/docs/content.md`
+
