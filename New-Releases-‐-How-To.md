@@ -10,6 +10,5 @@
 5. Fork/Update the `docker-library/official-images` repository and replace the `library/glassfish` file
    with the file from the `target` directory
    * Don't forget to update the `GitCommit` line with the commit id
-   * Don't forget to add the `latest` tag to the latest version (as the first one) and remove it
-     from the previous version.
-4. Visit the `docker-library/docs` repository and replace the contents of the `glassfish` directory with the contents of the `target/classes/docs` directory
+   * Don't forget to add the `latest` tag to the latest version (as the first one) and remove it from the previous version.
+6. Visit the `docker-library/docs` repository and replace the contents of the `glassfish` directory with the contents of the `target/classes/docs` directory
