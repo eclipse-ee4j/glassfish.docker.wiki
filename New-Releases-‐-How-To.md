@@ -1,6 +1,6 @@
 # New Version in Docker Hub Container Image Library
 
-1. Release Eclipse GlassFish and change the `glassfish.version` property in this repository.
+1. Release [Eclipse GlassFish](https://github.com/eclipse-ee4j/glassfish) and change the `glassfish.version` property in this repository.
 2. Check the latest available eclipse-temurin version [applicable](https://hub.docker.com/_/eclipse-temurin/tags?page=&page_size=&ordering=&name=17) and update the `docker.baseImage` property.
 3. Run the build for changed images, example:
    ```
