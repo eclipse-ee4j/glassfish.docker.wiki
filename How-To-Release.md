@@ -1,23 +1,23 @@
 # New Version on GitHub Containers
 
-TBD
-
-# New Version in Docker Hub Container Image Library
-
 1. Release [Eclipse GlassFish](https://github.com/eclipse-ee4j/glassfish) and change the `glassfish.version` property in this repository.
 2. Check the latest available eclipse-temurin version [applicable](https://hub.docker.com/_/eclipse-temurin/tags?page=&page_size=&ordering=&name=17) and update the `docker.baseImage` property.
 3. Run the build for changed images, example:
    ```
    mvn clean verify
    ```
-4. Commit and push and merge to main branch.
-5. Fork/Update the `docker-library/official-images` repository and replace the `library/glassfish` file
+4. Commit and push and if the CI succeeded, merge to the main branch.
+5. Run the [Docker Publish to GitHub](https://github.com/eclipse-ee4j/glassfish.docker/actions/workflows/docker-publish.yml) action.
+
+# New Version in Docker Hub Container Image Library
+
+6. Fork/Update the `docker-library/official-images` repository and replace the `library/glassfish` file
    with the file from the `target` directory
    * Don't forget to update the `GitCommit` line with the commit id
    * Don't forget to add the `latest` tag to the latest version (as the first one) and remove it from the previous version.
    * Replace `linux/amd64,linux/arm64` with `amd64, arm64v8`
    * Run `./test/tests/glassfish/run.sh glassfish:latest` for a quick test
-6. Visit the `docker-library/docs` repository and replace the contents of the `glassfish` directory with the contents of the `target/classes/docs` directory
+7. Visit the `docker-library/docs` repository and replace the contents of the `glassfish` directory with the contents of the `target/classes/docs` directory
 
 ## Deprecation
 
@@ -28,7 +28,7 @@ Visit the docker-images-docs repository, update the README.md file and create a 
 
 1. Visit the `docker-library/official-images` and remove the block in `library/glassfish` you want to be removed.
 2. Visit the `docker-library/docker-images-docs` repository, update the README.md file and create a PR.
-2. Remove the directory here, then commit and push.
+3. Remove the directory here, then commit and push.
 
 # New Version in Your Own DockerHub Repository
 
