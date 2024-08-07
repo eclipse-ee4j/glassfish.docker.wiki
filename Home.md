@@ -12,6 +12,8 @@
   * [Eclipse GlassFish Application Tests](https://github.com/eclipse-ee4j/glassfish/tree/master/appserver/tests/application/src/test/java/org/glassfish/main/test/app) are covering application compatibility with GlassFish.
   * [Eclipse GlassFish Admin Tests](https://github.com/eclipse-ee4j/glassfish/tree/master/appserver/tests/admin/tests/src/test/java/org/glassfish/main/admin/test) are covering usage of `asadmin` and the REST Admin Interface.
 * Browse Jakarta EE resources
+  * [Jakarta EE Learn](https://jakarta.ee/learn/)
+  * [Jakarta EE Tutorial](https://jakartaee.github.io/jakartaee-documentation/jakartaee-tutorial/current/)
   * [Jakarta EE Examples](https://github.com/eclipse-ee4j/jakartaee-examples)
 
 ### Where to Get Help?
