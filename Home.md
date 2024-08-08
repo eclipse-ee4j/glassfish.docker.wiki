@@ -4,7 +4,7 @@
 
 ### How to Use Eclipse GlassFish Docker Image?
 
-* Get started with our own [Examples](https://github.com/eclipse-ee4j/glassfish.docker/wiki/Examples).
+* [Examples](https://github.com/eclipse-ee4j/glassfish.docker/wiki/Examples) of the docker image usages.
 * Read [Eclipse GlassFish Documentation](https://glassfish.org/documentation.html)
 * Browse Eclipse GlassFish own tests
   * They don't use the docker image, however these tests use similar principles.
