@@ -4,4 +4,4 @@ In 2023 the company OmniFish created [own docker image](https://hub.docker.com/r
 
 In July 2024 the OmniFish company donated it to the Eclipse Foundation. 
 
-_TBD add details after first release under Eclipse._
+In August 2024 was released the first Official Eclipse GlassFish Docker Image containing version 7.0.16 and supporting amd64 and arm64 architectures.
