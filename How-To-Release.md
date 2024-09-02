@@ -6,8 +6,9 @@
    ```
    mvn clean verify
    ```
-4. Commit and push and if the CI succeeded, merge to the main branch.
-5. Run the [Docker Publish to GitHub](https://github.com/eclipse-ee4j/glassfish.docker/actions/workflows/docker-publish.yml) action.
+4. Update also version in `.github/workflows/docker-publish.yml` file
+5. Commit all changes push, create a PR and if the CI succeeded, merge to the main branch.
+6. Run the [Docker Publish to GitHub](https://github.com/eclipse-ee4j/glassfish.docker/actions/workflows/docker-publish.yml) action.
 
 # New Version in Docker Hub Container Image Library
 
