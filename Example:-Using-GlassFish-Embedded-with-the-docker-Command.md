@@ -3,7 +3,7 @@
 Run GlassFish Embedded runnable JAR (static shell) with the following command:
 
 ```
-docker run -it -p 8080:8080 glassfish runembedded
+docker run -it -p 8080:8080 ghcr.io/eclipse-ee4j/glassfish runembedded
 ```
 
 This will run GlassFish static shell JAR from the GlassFish installation, which is equivalent to running a standalone GlassFish Embedded JAR. If no applications are deployed, GlassFish Embedded will start an interactive prompt to input commands. For this to work in Docker, the `-it` arguments are needed.
@@ -11,7 +11,7 @@ This will run GlassFish static shell JAR from the GlassFish installation, which 
 To display usage instructions, run:
 
 ```
-docker run -it -p 8080:8080 glassfish runembedded --help
+docker run -it -p 8080:8080 ghcr.io/eclipse-ee4j/glassfish runembedded --help
 ```
 
 ## Run an application
@@ -19,13 +19,13 @@ docker run -it -p 8080:8080 glassfish runembedded --help
 To deploy an application with GlassFish Embedded, copy the application into the Docker image or mount the directory that contains it, and then pass the path to it as an argument. For example, if the application myapp.war is copied to the default `/opt/glassfish7` directory:
 
 ```
-docker run -p 8080:8080 glassfish runembedded myapp.war
+docker run -p 8080:8080 ghcr.io/eclipse-ee4j/glassfish runembedded myapp.war
 ```
 
 You can also just copy applications into the /opt/glassfish7/autodeploy directory or mount a directory with applications to it. All applications in that directory will be automatically deployed. For example, if you have applications on a local directory `/deployments`:
 
 ```
-docker run -p 8080:8080 -v /deployments:/opt/glassfish7/autodeploy glassfish runembedded
+docker run -p 8080:8080 -v /deployments:/opt/glassfish7/autodeploy ghcr.io/eclipse-ee4j/glassfish runembedded
 ```
 
 
@@ -38,13 +38,13 @@ You can also just create a configuration file called `glassfish.properties` in t
 To display usage instructions, run:
 
 ```
-docker run -it -p 8080:8080 glassfish runembedded --help
+docker run -it -p 8080:8080 ghcr.io/eclipse-ee4j/glassfish runembedded --help
 ```
 
 This Docker image also supports adding custom Java VM arguments, with the JVM_OPTS environments variable. FOr example, you can specify `-XX:MaxRAMPercentage=75` to set maximum heap size to 75% of RAM:
 
 ```
-docker run -it -e JVM_OPTS=="-XX:MaxRAMPercentage=75" -p 8080:8080 glassfish runembedded
+docker run -it -e JVM_OPTS=="-XX:MaxRAMPercentage=75" -p 8080:8080 ghcr.io/eclipse-ee4j/glassfish runembedded
 ```
 
 
@@ -58,5 +58,5 @@ To enable debugging, you can either add a custom debugging instruction for the J
 Example:
 
 ```
-docker run -e SUSPEND=true -p 8080:8080 glassfish:latest runembedded
+docker run -e SUSPEND=true -p 8080:8080 ghcr.io/eclipse-ee4j/glassfish:latest runembedded
 ```

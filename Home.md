@@ -1,5 +1,7 @@
 # Eclipse Glassfish Full Profile Docker Image
 
+The Docker image is available at the following coordinates: `ghcr.io/eclipse-ee4j/glassfish`
+
 ## How to Use Eclipse GlassFish Docker Image?
 
 * [Examples](https://github.com/eclipse-ee4j/glassfish.docker/wiki/Examples) of the docker image usage.

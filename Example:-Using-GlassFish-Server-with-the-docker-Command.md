@@ -1,23 +1,21 @@
-Run GlassFish Server with docker command
-
 ## Start GlassFish
 
-Run GlassFish with the following command:
+Run GlassFish with the following command. Ports 4848 and 8080 inside the container will be mapped to the host.
 
 ```
-docker run -p 8080:8080 -p 4848:4848 glassfish
+docker run -p 8080:8080 -p 4848:4848 ghcr.io/eclipse-ee4j/glassfish
 ```
 
-Or with a command for a specific tag (GlassFish version):
+Or with a command for a specific tag (GlassFish version or alias `latest`):
 
 ```
-docker run -p 8080:8080 -p 4848:4848 glassfish:latest
+docker run -p 8080:8080 -p 4848:4848 ghcr.io/eclipse-ee4j/glassfish:latest
 ```
 
 Open the following URLs in the browser:
 
 * **Welcome screen:** http://localhost:8080
-* **Administration Console:** https://localhost:4848 - log in using `admin`/`admin` (User name/Password)
+* **Administration Console:** https://localhost:4848 - log in using `admin`/`admin` (User name/Password) 
 
 ## Stop GlassFish
 
@@ -32,6 +30,8 @@ CONTAINER_ID can be found from the output of the following command:
 ```
 docker ps
 ```
+
+If you are experimenting just on your local machine, you can also just press `CTRL+C` or use the `SIGTERM` signal.
 
 ## Run an application with GlassFish in Docker
 
@@ -83,13 +83,13 @@ docker run glassfish startserv --debug mydomain
 
 * `docker run` with the `--user` argument configures explicit user id for the container. It can be useful for K8S containers.
 
-* `docker run` with `-d` starts the container as a daemon, so the shell doesn't print logs and finishes. Docker then returns the container id which you can use for further commands.
+* `docker run` with	`-d` starts the container as a daemon, so the shell doesn't print logs and finishes. Docker then returns the container id which you can use for further commands.
 
 ```bash
 docker run -d glassfish
 ```
 
-Example of running a Docker container in background, view the logs, and then stop it (with debug enabled, trace logging, and user `1000` convenient for Kubernetes ):
+Example of running a Docker container in background, view the logs, and then stop it (with debug enabled, trace logging, and user `1000` convenient for Kubernetes):
 
 ```bash
 docker run -d -e AS_TRACE=true --user 1000 glassfish startserv --debug=true
@@ -100,4 +100,3 @@ docker logs 5a11f2fe1a9dd1569974de913a181847aa22165b5015ab20b271b08a27426e72
 
 docker stop 5a11f2fe1a9dd1569974de913a181847aa22165b5015ab20b271b08a27426e72
 ```
-
