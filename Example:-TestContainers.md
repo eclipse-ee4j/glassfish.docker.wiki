@@ -71,15 +71,23 @@ public class WelcomePageIT {
         webArchive.as(ZipExporter.class).exportTo(applicationPath.toFile(), true);
 
         // Instead of latest it is better to keep tests more consistent and use some concrete version.
-        server = new GenericContainer<>("ghcr.io/eclipse-ee4j/glassfish:latest").withCommand("startserv")
-            .withExposedPorts(8080).withLogConsumer(o -> System.err.print("GF: " + o.getUtf8String()))
+        server = new GenericContainer<>("ghcr.io/eclipse-ee4j/glassfish:latest")
+            .withCommand("startserv")
+            // List of internal ports mapped to ports of your host.
+            .withExposedPorts(8080)
+            // GlassFish produces log inside the container, here you define what to do with the output. 
+            .withLogConsumer(o -> System.err.print("GF: " + o.getUtf8String()))
             // Here you copy the file from your host to the container.
-            // Alternatively, you can copy it elsewhere and use the asadmin deploy command to deploy your application.
+            // Alternatively, you can copy it elsewhere and use 
+            // the asadmin deploy command to deploy your application.
             .withCopyFileToContainer(MountableFile.forHostPath(applicationPath),
                 "/opt/glassfish7/glassfish/domains/domain1/autodeploy/" + APP_FILENAME)
+            // Here you define how TestContainers find out that the server side is ready for testing.
             .waitingFor(
-                Wait.forLogMessage(".*Successfully autodeployed.*", 1).withStartupTimeout(Duration.ofSeconds(10L)))
+                Wait.forLogMessage(".*Successfully autodeployed.*", 1)
+                    .withStartupTimeout(Duration.ofSeconds(10L)))
             ;
+        // Everything is set, lets start the server!
         server.start();
     }
 
@@ -89,16 +97,20 @@ public class WelcomePageIT {
      */
     @AfterAll
     public static void stopContainer() throws Exception {
-        if (server != null) {
-            LOG.log(INFO, "Stopping server");
-            ExecResult result = server.execInContainer("/opt/glassfish7/bin/asadmin", "stop-domain", "--kill");
-            LOG.log(INFO, "Result: {0}", result.getStdout());
-            server.close();
-            LOG.log(INFO, "Server stopped!");
+        if (server == null) {
+            return;
         }
+        LOG.log(INFO, "Stopping server");
+        ExecResult result = server.execInContainer("/opt/glassfish7/bin/asadmin", "stop-domain", "--kill");
+        LOG.log(INFO, "Result: {0}", result.getStdout());
+        server.close();
+        LOG.log(INFO, "Server stopped!");
     }
 
-    /** Tests the welcome page of the glassfish which is always at the root context unless you deploy your app to the root context. */
+    /** 
+     * Tests the welcome page of the glassfish which is always at the root context 
+     * unless you deploy your app to the root context. 
+     */
     @Test
     void getRoot() throws Exception {
         String content = get("");
@@ -107,7 +119,8 @@ public class WelcomePageIT {
 
     /*
      * Tests the response from your application. 
-     * The context is set by the war file name or by web.xml settings or by asadmin deploy command arguments.
+     * The context is set by the war file name or by web.xml settings 
+     * or by asadmin deploy command arguments.
      * Here we used the autodeploy and no web.xml.
      */
     @Test
@@ -115,9 +128,12 @@ public class WelcomePageIT {
         assertThat(get(APP_NAME), stringContainsInOrder("Hello TestCon!"));
     }
 
-    /** HTTP GET implementation. You can use any client implementation suitable for your needs instead. */
+    /** 
+     * HTTP GET implementation. You can use any client implementation suitable for your needs instead. 
+     */
     private String get(String endpointRelativePath) throws IOException {
-        URL url = URI.create("http://localhost:" + server.getMappedPort(8080) + "/" + endpointRelativePath).toURL();
+        URL url = URI.create("http://localhost:" + server.getMappedPort(8080) 
+                  + "/" + endpointRelativePath).toURL();
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         try {
             connection.setConnectTimeout(10);
