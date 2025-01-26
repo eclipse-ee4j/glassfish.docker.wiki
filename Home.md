@@ -8,10 +8,51 @@ Images are available for the `amd64` and `arm64` architectures.
 
 ## How to Use Eclipse GlassFish Docker Image?
 
-* [Examples](https://github.com/eclipse-ee4j/glassfish.docker/wiki/Examples) of the docker image usage.
+### Start GlassFish Server in Docker
+
+```
+docker run -p 8080:8080 -p 4848:4848 ghcr.io/eclipse-ee4j/glassfish
+```
+
+Open the following URLs in the browser:
+
+* **Welcome screen:** http://localhost:8080
+* **Administration Console:** https://localhost:4848 - log in using `admin`/`admin` (User name/Password) 
+
+For more info about using GlassFish Server in the Docker image, see [Using GlassFish Server with the `docker` Command](https://github.com/eclipse-ee4j/glassfish.docker/wiki/Example:-Using-GlassFish-Server-with-the-docker-Command)
+
+### Start GlassFish Embedded in Docker
+
+To run an application in `/applications/myapp.war` with GlassFish Embedded:
+
+```
+docker run -p 8080:8080 -v /applications:/opt/glassfish7/apps ghcr.io/eclipse-ee4j/glassfish runembedded apps/myapp.war
+```
+
+Or to deploy all applications in the `/applications` directory:
+
+```
+docker run -p 8080:8080 -v /applications:/opt/glassfish7/autodeploy ghcr.io/eclipse-ee4j/glassfish runembedded
+```
+
+For more info about using GlassFish Embedded in the Docker image, see [Using GlassFish Embedded with the `docker` Command](https://github.com/eclipse-ee4j/glassfish.docker/wiki/Example:-Using-GlassFish-Embedded-with-the-docker-Command)
+
+### To deploy an app on GlassFish Server using the Test Containers framework
+
+```
+new GenericContainer<>("ghcr.io/eclipse-ee4j/glassfish:latest")
+            .withExposedPorts(8080, 4848)
+            .withCopyFileToContainer(MountableFile.forHostPath(applicationPath),
+                "/opt/glassfish7/glassfish/domains/domain1/autodeploy/" + APP_FILENAME)
+            .waitingFor(
+                Wait.forLogMessage(".*Successfully autodeployed.*", 1)
+                    .withStartupTimeout(Duration.ofSeconds(10L)))
+            ;
+```
 
 ## Further information on using GlassFish in Docker
 
+* [Examples](https://github.com/eclipse-ee4j/glassfish.docker/wiki/Examples) of the docker image usage - deploy apps, configure, use in Test containers, etc.
 * Read [Eclipse GlassFish Documentation](https://glassfish.org/documentation.html)
 * Browse Eclipse GlassFish own tests
   * They don't use the docker image, however these tests use similar principles.
