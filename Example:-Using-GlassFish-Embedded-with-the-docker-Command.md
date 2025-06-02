@@ -41,12 +41,13 @@ To display usage instructions, run:
 docker run -it -p 8080:8080 ghcr.io/eclipse-ee4j/glassfish runembedded --help
 ```
 
-This Docker image also supports adding custom Java VM arguments, with the JVM_OPTS environments variable. FOr example, you can specify `-XX:MaxRAMPercentage=75` to set maximum heap size to 75% of RAM:
+This Docker image also supports adding custom Java VM arguments, with the JVM_OPTS environments variable. For example, you can specify `-XX:MaxRAMPercentage=75` to set maximum heap size to 75% of RAM:
 
 ```
 docker run -it -e JVM_OPTS=="-XX:MaxRAMPercentage=75" -p 8080:8080 ghcr.io/eclipse-ee4j/glassfish runembedded
 ```
 
+You can find out more information in the [Embedded GlassFish guide](https://glassfish.org/docs/latest/embedded-server-guide.html)
 
 ## Debug with GlassFish Embedded
 
