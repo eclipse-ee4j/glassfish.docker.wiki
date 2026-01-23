@@ -4,4 +4,6 @@ In 2023 the company OmniFish created [own docker image](https://hub.docker.com/r
 
 In July 2024 the OmniFish company donated it to the Eclipse Foundation. 
 
-In August 2024 was released the first Official Eclipse GlassFish Docker Image containing version 7.0.16 and supporting amd64 and arm64 architectures.
+In August 2024, the first Official Eclipse GlassFish Docker Image was released, containing version 7.0.16 and supporting **amd64** and **arm64** architectures. Later, the same image supported running GlassFish in "embedded" mode, which is almost identical to running Embedded GlassFish from the command line.
+
+In January 2026, the first Docker Image for Embedded GlassFish was released, containing version 7.1.0 and supporting **amd64** and **arm64** architectures. This replaced "embedded" mode in the GlassFish Server Docker Image, which dropped support for it in version 7.1.0.
