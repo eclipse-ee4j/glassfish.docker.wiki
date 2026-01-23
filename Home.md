@@ -1,12 +1,18 @@
-# Eclipse Glassfish Full Profile Docker Image
+# Eclipse Glassfish Docker Images
 
-The Docker image is available at the following coordinates: `ghcr.io/eclipse-ee4j/glassfish`
+The Docker images are available at the following coordinates:
 
-More info about the image in the container registry: https://ghcr.io/eclipse-ee4j/glassfish
+* GlassFish Server Full Profile: `ghcr.io/eclipse-ee4j/glassfish`
+* Embedded GlassFish All: `ghcr.io/eclipse-ee4j/embedded-glassfish`
+
+More info about the images in the container registry: 
+
+* GlassFish Server Full Profile: https://ghcr.io/eclipse-ee4j/glassfish
+* Embedded GlassFish All: https://ghcr.io/eclipse-ee4j/embedded-glassfish
 
 Images are available for the `amd64` and `arm64` architectures.
 
-## How to Use Eclipse GlassFish Docker Image?
+## How to Use Eclipse GlassFish Docker Images?
 
 ### Start GlassFish Server in Docker
 
@@ -14,26 +20,37 @@ Images are available for the `amd64` and `arm64` architectures.
 docker run -p 8080:8080 -p 4848:4848 ghcr.io/eclipse-ee4j/glassfish
 ```
 
+Deploy an application at startup:
+
+```
+docker run -p 8080:8080 -p 4848:4848 -v /path/to/application.war:/deploy/application.war ghcr.io/eclipse-ee4j/glassfish
+```
+
+- `/path/to/application.war` is local path to the application
+- `/deploy/application.war` is the path in the container
+
 Open the following URLs in the browser:
 
-* **Welcome screen:** http://localhost:8080
+* **Welcome screen (HTTP listener):** http://localhost:8080
 * **Administration Console:** https://localhost:4848 - log in using `admin`/`admin` (User name/Password) 
 
 For more info about using GlassFish Server in the Docker image, see [Using GlassFish Server with the `docker` Command](https://github.com/eclipse-ee4j/glassfish.docker/wiki/Example:-Using-GlassFish-Server-with-the-docker-Command)
 
-### Start GlassFish Embedded in Docker
+### Start Embedded GlassFish in Docker
 
-To run an application in `/applications/myapp.war` with GlassFish Embedded:
+To run an application in `/applications/myapp.war` with Embedded GlassFish:
 
 ```
-docker run -p 8080:8080 -v /applications:/opt/glassfish7/apps ghcr.io/eclipse-ee4j/glassfish runembedded apps/myapp.war
+docker run -p 8080:8080 -v /applications/myapp.war:/deploy/myapp.war ghcr.io/eclipse-ee4j/glassfish runembedded apps/myapp.war
 ```
 
 Or to deploy all applications in the `/applications` directory:
 
 ```
-docker run -p 8080:8080 -v /applications:/opt/glassfish7/autodeploy ghcr.io/eclipse-ee4j/glassfish runembedded
+docker run -p 8080:8080 -v /applications:/deploy ghcr.io/eclipse-ee4j/embedded-glassfish
 ```
+
+NOTE: Before 7.1.0, Embedded GlassFish used to be started using the GlassFish Server Docker image, using the `runembedded` argument. This is not supported anymore, the separate Embedded GlassFish Docker image should be used instead.
 
 For more info about using GlassFish Embedded in the Docker image, see [Using GlassFish Embedded with the `docker` Command](https://github.com/eclipse-ee4j/glassfish.docker/wiki/Example:-Using-GlassFish-Embedded-with-the-docker-Command)
 
@@ -43,7 +60,7 @@ For more info about using GlassFish Embedded in the Docker image, see [Using Gla
 new GenericContainer<>("ghcr.io/eclipse-ee4j/glassfish:latest")
             .withExposedPorts(8080, 4848)
             .withCopyFileToContainer(MountableFile.forHostPath(applicationPath),
-                "/opt/glassfish7/glassfish/domains/domain1/autodeploy/" + APP_FILENAME)
+                "/deploy/" + APP_FILENAME)
             .waitingFor(
                 Wait.forLogMessage(".*Successfully autodeployed.*", 1)
                     .withStartupTimeout(Duration.ofSeconds(10L)))
