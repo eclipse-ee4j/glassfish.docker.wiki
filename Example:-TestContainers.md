@@ -81,7 +81,7 @@ public class WelcomePageIT {
             // Alternatively, you can copy it elsewhere and use 
             // the asadmin deploy command to deploy your application.
             .withCopyFileToContainer(MountableFile.forHostPath(applicationPath),
-                "/opt/glassfish7/glassfish/domains/domain1/autodeploy/" + APP_FILENAME)
+                "/deploy/" + APP_FILENAME)
             // Here you define how TestContainers find out that the server side is ready for testing.
             .waitingFor(
                 Wait.forLogMessage(".*Successfully autodeployed.*", 1)
