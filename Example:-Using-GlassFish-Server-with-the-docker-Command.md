@@ -1,15 +1,17 @@
-## Start GlassFish
+## Quick start
 
-Run GlassFish with the following command. Ports 4848 and 8080 inside the container will be mapped to the host.
+### Start GlassFish
 
-```
-docker run -p 8080:8080 -p 4848:4848 ghcr.io/eclipse-ee4j/glassfish
-```
-
-Or with a command for a specific tag (GlassFish version or alias `latest`):
+Run GlassFish with the following command:
 
 ```
-docker run -p 8080:8080 -p 4848:4848 ghcr.io/eclipse-ee4j/glassfish:latest
+docker run -p 8080:8080 -p 4848:4848 glassfish
+```
+
+Or with a command for a specific tag (GlassFish version):
+
+```
+docker run -p 8080:8080 -p 4848:4848 glassfish
 ```
 
 Open the following URLs in the browser:
@@ -17,7 +19,7 @@ Open the following URLs in the browser:
 * **Welcome screen:** http://localhost:8080
 * **Administration Console:** https://localhost:4848 - log in using `admin`/`admin` (User name/Password) 
 
-## Stop GlassFish
+### Stop GlassFish
 
 Stop GlassFish with the following command:
 
@@ -31,8 +33,6 @@ CONTAINER_ID can be found from the output of the following command:
 docker ps
 ```
 
-If you are experimenting just on your local machine, you can also just press `CTRL+C` or use the `SIGTERM` signal.
-
 ## Run an application with GlassFish in Docker
 
 You can run an application located in your filesystem with GlassFIsh in a Docker container.
@@ -41,17 +41,27 @@ Follow these steps:
 
 1. Create an empty directory on your filesystem, e.g. `/deployment`
 2. Copy the application package to this directory - so that it's for example on the path `/deployment/application.war`
-3. Run the following command to start GlassFish in Docker with your application, where `/deployments` is path to the directory created in step 1:
+3. Run the following command to start GlassFish in Docker with your application, where `/deployments` is path to the directory created in step 1, and /deploy is the directory in the container where GlassFish expects applications:
 
 ```
-docker run -p 8080:8080 -p 4848:4848 -v /deployments:/opt/glassfish7/glassfish/domains/domain1/autodeploy glassfish
+docker run -p 8080:8080 -p 4848:4848 -v /deployments:/deploy glassfish
 ```
+
+Alternatively, you can mount a specific WAR file directly:
+
+```
+docker run -p 8080:8080 -p 4848:4848 -v /deployment/application.war:/deploy/application.war glassfish
+```
+
+**Note**: GlassFish Server deploys applications using the WAR filename as the context path (e.g., `application.war` becomes accessible at `/application/`).
 
 Then you can open the application in the browser with:
 
 * http://localhost:9080/application
 
-The context root (`application`) is derived from the name of the application file (e.g. `application.war` would deployed under the `application` context root). If your application file has a different name, please adjust the contest root in the URL accordingly.
+NOTE: Before 7.1.0, instead of the `/deploy` directory, applications had to be added to the `/opt/glassfish7/glassfish/domains/domain1/autodeploy` directory in the container. This is still supported in 7.1.0 because `/deploy` is a link to that directory, but the preferred way is to add applications to the `/deploy` path.
+
+The context root (`application`) is derived from the name of the application file (e.g. `application.war` would be deployed under the `application` context root). If your application file has a different name, please adjust the context root in the URL accordingly, or copy the application file into the `/deploy` directory under a different name, e.g. with `docker run -v /deployments/myapp.war:/deploy/application.war glassfish`
 
 ## Debug GlassFish Server inside a Docker container
 
@@ -114,7 +124,7 @@ stop-domain
 You can provide the file by mounting its directory to the `/opt/glassfish7/custom` directory in the container when running the container:
 
 ```
-docker run -v ./custom:/opt/glassfish7/custom -p 8080:8080 -ti @docker.glassfish.repository@
+docker run -v ./custom:/opt/glassfish7/custom -p 8080:8080 -ti glassfish
 ```
 
 ### Execute a `bash` script before server startup
@@ -140,7 +150,7 @@ stop-domain" | asadmin --interactive=false
 You can provide the script by mounting its directory to the `/opt/glassfish7/custom` directory in the container when running the container:
 
 ```
-docker run -v ./custom:/opt/glassfish7/custom -p 8080:8080 -ti @docker.glassfish.repository@
+docker run -v ./custom:/opt/glassfish7/custom -p 8080:8080 -ti glassfish
 ```
 
 ### Execute `asadmin` commands during Docker image build
@@ -152,7 +162,8 @@ To do it, simply add `RUN instructions that run `asadmin` script with the usual 
 File `Dockerfile`:
 
 ```
-FROM @docker.glassfish.repository@
+FROM glassfish
+
 RUN printf "start-domain \n \
     set configs.config.server-config.thread-pools.thread-pool.http-thread-pool.max-thread-pool-size=1000 \n \
     stop-domain" | asadmin --interactive=false
@@ -171,8 +182,10 @@ stop-domain
 File `Dockerfile`:
 
 ```
-FROM @docker.glassfish.repository@
+FROM glassfish
+
 COPY commands.asadmin commands.asadmin
+
 RUN asadmin --interactive=false multimode -f commands.asadmin
 ```
 
