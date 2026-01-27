@@ -2,16 +2,16 @@
 
 ### Start GlassFish
 
-Run GlassFish with the following command:
+Run GlassFish with the following command. Ports 4848 and 8080 inside the container will be mapped to the host:
 
 ```
-docker run -p 8080:8080 -p 4848:4848 glassfish
+docker run -p 8080:8080 -p 4848:4848 ghcr.io/eclipse-ee4j/glassfish
 ```
 
 Or with a command for a specific tag (GlassFish version):
 
 ```
-docker run -p 8080:8080 -p 4848:4848 glassfish
+docker run -p 8080:8080 -p 4848:4848 ghcr.io/eclipse-ee4j/glassfish:latest
 ```
 
 Open the following URLs in the browser:
@@ -44,13 +44,13 @@ Follow these steps:
 3. Run the following command to start GlassFish in Docker with your application, where `/deployments` is path to the directory created in step 1, and /deploy is the directory in the container where GlassFish expects applications:
 
 ```
-docker run -p 8080:8080 -p 4848:4848 -v /deployments:/deploy glassfish
+docker run -p 8080:8080 -p 4848:4848 -v /deployments:/deploy ghcr.io/eclipse-ee4j/glassfish
 ```
 
 Alternatively, you can mount a specific WAR file directly:
 
 ```
-docker run -p 8080:8080 -p 4848:4848 -v /deployment/application.war:/deploy/application.war glassfish
+docker run -p 8080:8080 -p 4848:4848 -v /deployment/application.war:/deploy/application.war ghcr.io/eclipse-ee4j/glassfish
 ```
 
 **Note**: GlassFish Server deploys applications using the WAR filename as the context path (e.g., `application.war` becomes accessible at `/application/`).
@@ -68,7 +68,7 @@ The context root (`application`) is derived from the name of the application fil
 You can modify the start command of the Docker container to `startserv --debug` to enable debug mode. You should also map the debug port 9009.
 
 ```
-docker run -p 9009:9009 -p 8080:8080 -p 4848:4848 glassfish startserv --debug
+docker run -p 9009:9009 -p 8080:8080 -p 4848:4848 ghcr.io/eclipse-ee4j/glassfish:latest startserv --debug
 ```
 
 Then connect your debugger to the port 9009 on `localhost`.
@@ -76,7 +76,7 @@ Then connect your debugger to the port 9009 on `localhost`.
 If you need suspend GlassFish startup until you connect the debugger, use the `--suspend` argument instead:
 
 ```
-docker run -p 9009:9009 -p 8080:8080 -p 4848:4848 glassfish startserv --suspend
+docker run -p 9009:9009 -p 8080:8080 -p 4848:4848 ghcr.io/eclipse-ee4j/glassfish:latest startserv --suspend
 ```
 
 ## Environment variables
@@ -124,7 +124,7 @@ stop-domain
 You can provide the file by mounting its directory to the `/opt/glassfish7/custom` directory in the container when running the container:
 
 ```
-docker run -v ./custom:/opt/glassfish7/custom -p 8080:8080 -ti glassfish
+docker run -v ./custom:/opt/glassfish7/custom -p 8080:8080 -ti ghcr.io/eclipse-ee4j/glassfish:latest
 ```
 
 ### Execute a `bash` script before server startup
@@ -150,7 +150,7 @@ stop-domain" | asadmin --interactive=false
 You can provide the script by mounting its directory to the `/opt/glassfish7/custom` directory in the container when running the container:
 
 ```
-docker run -v ./custom:/opt/glassfish7/custom -p 8080:8080 -ti glassfish
+docker run -v ./custom:/opt/glassfish7/custom -p 8080:8080 -ti ghcr.io/eclipse-ee4j/glassfish:latest
 ```
 
 ### Execute `asadmin` commands during Docker image build
@@ -162,7 +162,7 @@ To do it, simply add `RUN instructions that run `asadmin` script with the usual 
 File `Dockerfile`:
 
 ```
-FROM glassfish
+FROM ghcr.io/eclipse-ee4j/glassfish:latest
 
 RUN printf "start-domain \n \
     set configs.config.server-config.thread-pools.thread-pool.http-thread-pool.max-thread-pool-size=1000 \n \
@@ -182,7 +182,7 @@ stop-domain
 File `Dockerfile`:
 
 ```
-FROM glassfish
+FROM ghcr.io/eclipse-ee4j/glassfish:latest
 
 COPY commands.asadmin commands.asadmin
 
@@ -196,7 +196,7 @@ Let's try something more complicated.
 * To modify startup arguments for GlassFish, just add `startserv` to the command line and then add any arguments supported by the `asadmin start-domain` command. The `startserv` script is an alias to the `asadmin start-domain` command but starts GlassFish in a more efficient way that is more suitable in Docker container. For example, to start in debug mode with a custom domain, run:
 
 ```bash
-docker run glassfish startserv --debug mydomain
+docker run ghcr.io/eclipse-ee4j/glassfish:latest startserv --debug mydomain
 ```
 
 * Environment variable `AS_TRACE=true` enables tracing of the GlassFish startup. It is useful when the server doesn't start without any useful logs.
@@ -212,7 +212,7 @@ docker run -d glassfish
 Example of running a Docker container in background, view the logs, and then stop it (with debug enabled, trace logging, and user `1000` convenient for Kubernetes):
 
 ```bash
-docker run -d -e AS_TRACE=true --user 1000 glassfish startserv --debug=true
+docker run -d -e AS_TRACE=true --user 1000 ghcr.io/eclipse-ee4j/glassfish:latest startserv --debug=true
 5a11f2fe1a9dd1569974de913a181847aa22165b5015ab20b271b08a27426e72
 
 docker logs 5a11f2fe1a9dd1569974de913a181847aa22165b5015ab20b271b08a27426e72
