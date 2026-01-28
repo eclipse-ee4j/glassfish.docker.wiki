@@ -52,7 +52,7 @@ docker run -p 8080:8080 -v /applications:/deploy ghcr.io/eclipse-ee4j/embedded-g
 
 NOTE: Before 7.1.0, Embedded GlassFish used to be started using the GlassFish Server Docker image, using the `runembedded` argument. This is not supported anymore, the separate Embedded GlassFish Docker image should be used instead.
 
-For more info about using GlassFish Embedded in the Docker image, see [Using GlassFish Embedded with the `docker` Command](https://github.com/eclipse-ee4j/glassfish.docker/wiki/Example:-Using-GlassFish-Embedded-with-the-docker-Command)
+For more info about using Embedded GlassFish in the Docker image, see [Using Embedded GlassFish with the `docker` Command](https://github.com/eclipse-ee4j/glassfish.docker/wiki/Example:-Using-Embedded-GlassFish-with-the-docker-Command)
 
 ### To deploy an app on GlassFish Server using the Test Containers framework
 
