@@ -14,13 +14,11 @@
 
 # New Version in Docker Hub Container Image Library
 
-6. Fork/Update the `docker-library/official-images` repository and replace the `library/glassfish` file
-   with the file from the `target` directory
+1. Fork/Update the `docker-library/official-images` repository and edit the `library/glassfish` file using the `/images/server/<version>/dockerlibfile-fragment.txt` file:
    * Don't forget to update the `GitCommit` line with the commit id
    * Don't forget to add the `latest` tag to the latest version (as the first one) and remove it from the previous version.
-   * Replace `linux/amd64,linux/arm64` with `amd64, arm64v8`
    * Run `./test/tests/glassfish/run.sh glassfish:latest` for a quick test
-7. Visit the `docker-library/docs` repository and replace the contents of the `glassfish` directory with the contents of the `target/classes/docs` directory
+2. Visit the `docker-library/docs` repository and replace the contents of the `glassfish` directory with the contents of the `target/classes/images/server/docs` directory
 
 ## Deprecation
 
